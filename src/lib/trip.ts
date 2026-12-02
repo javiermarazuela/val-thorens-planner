@@ -281,7 +281,7 @@ export const week: WeekDay[] = [
         icon: "welcome",
       },
     ],
-    bus: "Airport coaches from Geneva, organised by SkiSync. Times coming soon.",
+    bus: "Airport coaches from Geneva: add yours on SkiSync.",
     busStatus: "soon",
     challenge: "Learn five names before dinner.",
   },
@@ -414,7 +414,7 @@ export const week: WeekDay[] = [
     title: "Departure day",
     slopeDay: false,
     events: [{ title: "Transfers back", icon: "departures" }],
-    bus: "Airport coaches to Geneva, organised by SkiSync. Times coming soon.",
+    bus: "Airport coaches to Geneva: add yours on SkiSync.",
     busStatus: "soon",
     challenge: "Sleep on the coach. Everyone else will.",
   },
@@ -1238,12 +1238,24 @@ export type KnownFlight = {
 
 export const knownFlights: KnownFlight[] = [];
 
-// The airport coaches as shown in Getting here & away. SkiSync runs them.
+// The airport coaches as shown in Getting here & away. SkiSync runs them and
+// travellers add them to their own booking (committee message, 20 Nov 2026).
+// Step names match SkiSync's trip page: Transportation, "Shuttle to Resort"
+// (GVA to Val Thorens), "Shuttle to Airport" (Val Thorens to GVA). No prices
+// on the public guide.
 export const coachesInfo = {
-  status: "soon" as GuideStatus,
+  status: "confirmed" as GuideStatus,
   title: "Airport coaches",
-  summary: "Organised by SkiSync",
-  body: "SkiSync is sorting out the coaches between Geneva and Val Thorens. Times and the meeting point are coming soon, so stay tuned.",
+  summary: "Now open: add yours on SkiSync",
+  body: "Coaches between Geneva (GVA) and Val Thorens are now on SkiSync. Pick the time that fits your flight. Any other way in, you sort yourself.",
+  linkLabel: "Edit my trip on SkiSync",
+  href: "https://gw.skisync.com/trip/edit",
+  steps: [
+    "Click the button below and log in to SkiSync.",
+    "Click Transportation.",
+    "Under Shuttle to Resort, pick GVA to Val Thorens. Under Shuttle to Airport, pick Val Thorens to GVA.",
+    "Choose the time that fits your flight, then click Save changes.",
+  ],
 };
 
 // Telling us your flights is optional now that SkiSync handles the coaches.

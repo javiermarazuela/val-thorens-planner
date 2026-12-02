@@ -2,6 +2,7 @@ import {
   Bus,
   CalendarDays,
   ChevronDown,
+  ExternalLink,
   Plane,
   PlaneLanding,
   PlaneTakeoff,
@@ -226,6 +227,25 @@ export function GettingHere({ n, tone }: SectionProps) {
           badge={<StatusBadge status={coachesInfo.status} />}
         >
           <p className={`text-sm ${muted}`}>{coachesInfo.body}</p>
+          <ol className="mt-3 space-y-2">
+            {coachesInfo.steps.map((step, i) => (
+              <li key={step} className="flex gap-3 text-sm">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-paper">
+                  {i + 1}
+                </span>
+                <span className="pt-0.5">{step}</span>
+              </li>
+            ))}
+          </ol>
+          <a
+            href={coachesInfo.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-paper transition hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {coachesInfo.linkLabel}
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
         </Expander>
       </div>
 

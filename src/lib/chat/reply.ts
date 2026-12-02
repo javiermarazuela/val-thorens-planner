@@ -108,7 +108,10 @@ function coachReply(profile: ChatProfile | null, ctx: ReplyContext, q: string): 
   if (!ctx.signedIn || (!arrival?.coachName && !departure?.coachName)) {
     return {
       text: coachesInfo.body,
-      links: [{ label: "Getting here & away", href: "/#getting-here" }],
+      links: [
+        { label: coachesInfo.linkLabel, href: coachesInfo.href },
+        { label: "Getting here & away", href: "/#getting-here" },
+      ],
       source: "schedule",
     };
   }
