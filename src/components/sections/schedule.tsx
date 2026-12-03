@@ -49,7 +49,7 @@ export function Schedule({ n, tone }: SectionProps) {
                 className={`flex min-h-12 items-center justify-between gap-3 px-4 py-2.5 ${look ? (look.text === "light" ? "text-white" : "text-ink") : "bg-primary/10"}`}
                 style={look ? { background: look.band } : undefined}
               >
-                <span className="text-base font-semibold">
+                <span className="shrink-0 whitespace-nowrap text-base font-semibold">
                   {weekDayLabel(day)}
                   {isToday && (
                     <span className="ml-1.5 text-xs font-medium uppercase tracking-wider">
@@ -58,9 +58,9 @@ export function Schedule({ n, tone }: SectionProps) {
                   )}
                 </span>
                 {day.theme && (
-                  <span className="flex items-center gap-1.5 text-sm font-bold">
+                  <span className="flex min-w-0 items-center gap-1.5 text-right text-sm leading-tight font-bold">
                     <ThemeIcon theme={day.theme} className="size-6 shrink-0" />
-                    {day.theme} theme
+                    <span>{day.theme} theme</span>
                   </span>
                 )}
               </div>

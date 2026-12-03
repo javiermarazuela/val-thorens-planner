@@ -68,8 +68,8 @@ export const challenges: Challenge[] = [
   },
   {
     id: "theme-1",
-    title: "Wigs outfit",
-    text: "Monday's theme is wigs. Wear one to the club night.",
+    title: "Wigs & Shades outfit",
+    text: "Monday's theme is wigs and shades. Wear both to the club night.",
     points: 20,
   },
   {
@@ -86,10 +86,10 @@ export const challengeById = (id: string) => challenges.find((c) => c.id === id)
 // (trip.ts). A title used more than once lists one challenge per time, in order.
 // Rename an event there and its key here must change with it.
 const eventChallengeIds: Record<string, string[]> = {
-  "AVP bar crawl": ["creature-hunt"],
-  "Big après": ["apres-outfit"],
+  "Bar crawl": ["creature-hunt"],
+  Après: ["apres-outfit"],
   "Club night": ["theme-1"],
-  "La Folie Douce": ["theme-2"],
+  "Lunch and drinks": ["theme-2"],
 };
 
 /** The challenge for the nth time an event name comes up in the week, if any. */
