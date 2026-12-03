@@ -243,7 +243,7 @@ function ChatPanel({ env }: { env: ChatEnvironment }) {
           className="fixed bottom-4 right-4 z-50 flex size-16 items-center justify-center rounded-full border-[1.5px] border-border bg-card shadow-[0_10px_30px_-10px_oklch(0.27_0.06_258/0.55)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Ask Julian a question about the trip"
         >
-          <Julian className="size-12" />
+          <Julian className="size-full" />
         </button>
       )}
 
