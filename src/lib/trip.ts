@@ -273,14 +273,7 @@ export const week: WeekDay[] = [
     date: "9 Jan",
     title: "Arrival day",
     slopeDay: false,
-    events: [
-      {
-        time: "6pm – 10pm",
-        title: "Welcome drinks",
-        venue: "Le Monde (basement)",
-        icon: "welcome",
-      },
-    ],
+    events: [{ time: "5pm", title: "Welcome drinks", venue: "Le Monde", icon: "welcome" }],
     bus: "Airport coaches from Geneva: add yours on SkiSync.",
     busStatus: "soon",
     challenge: "Learn five names before dinner.",
@@ -291,11 +284,13 @@ export const week: WeekDay[] = [
     title: "First full day",
     slopeDay: true,
     events: [
-      { time: "From 3pm", title: "Big après", venue: "Bar 360", icon: "apres" },
+      { time: "4pm", title: "Après", venue: "360 Bar", icon: "apres" },
       {
-        time: "Evening",
-        title: "Dinner on your own",
-        icon: "food",
+        time: "7pm",
+        title: "Bar crawl",
+        description: "Venues to be announced.",
+        icon: "bar",
+        status: "soon",
       },
     ],
     bus: "Free resort shuttle, 08:00 to 20:00 (last winter’s hours)",
@@ -307,21 +302,8 @@ export const week: WeekDay[] = [
     date: "11 Jan",
     title: "Slope day",
     slopeDay: true,
-    theme: "Wigs",
-    events: [
-      {
-        time: "Afternoon into early evening",
-        title: "AVP bar crawl",
-        venue: "Several bars",
-        icon: "bar",
-      },
-      {
-        time: "9:30pm – 12:30am",
-        title: "Club night",
-        venue: "Klub Summit",
-        icon: "club",
-      },
-    ],
+    theme: "Wigs & Shades",
+    events: [{ time: "9pm", title: "Club night", venue: "Klub Summit", icon: "club" }],
     bus: "Free resort shuttle, 08:00 to 20:00 (last winter’s hours)",
     busStatus: "partial",
     challenge: "Find the best vin chaud in town.",
@@ -331,15 +313,7 @@ export const week: WeekDay[] = [
     date: "12 Jan",
     title: "Slope day",
     slopeDay: true,
-    events: [
-      {
-        time: "Evening",
-        title: "Food and drinks",
-        venue: "Favela",
-        description: "Mexican buffet and drinks.",
-        icon: "food",
-      },
-    ],
+    events: [{ time: "6pm", title: "Buffet and drinks", venue: "Favela", icon: "food" }],
     bus: "Free resort shuttle, 08:00 to 20:00 (last winter’s hours)",
     busStatus: "partial",
     challenge: "Photo with a ski instructor.",
@@ -349,16 +323,10 @@ export const week: WeekDay[] = [
     date: "13 Jan",
     title: "Slope day",
     slopeDay: true,
-    // Americana / Western is the third theme; its night is not decided yet.
-    // theme: "Western",
+    theme: "Americana",
     events: [
-      {
-        time: "Evening",
-        title: "Live music bar night",
-        venue: "Saloon",
-        description: "Wraps up around 9 to 10pm.",
-        icon: "music",
-      },
+      { time: "3pm", title: "Après", venue: "Igloo de Thorens", icon: "apres" },
+      { time: "6pm", title: "Drinks", venue: "Saloon", icon: "bar" },
     ],
     bus: "Free resort shuttle, 08:00 to 20:00 (last winter’s hours)",
     busStatus: "partial",
@@ -372,19 +340,20 @@ export const week: WeekDay[] = [
     theme: "Retro",
     events: [
       {
-        time: "From 2pm",
-        title: "La Folie Douce",
-        venue: "Petite Terrasse",
+        time: "1pm",
+        title: "Lunch and drinks",
+        venue: "La Folie Douce",
         description: "Our own private area. Wristbands, lunch included.",
         icon: "party",
       },
       {
-        time: "Evening",
-        title: "Group get-together",
-        venue: "The residence",
-        icon: "home",
+        time: "7pm",
+        title: "Bar crawl",
+        description: "Venues to be announced.",
+        icon: "bar",
         status: "soon",
       },
+      { time: "Late", title: "After-party", venue: "Le Malaysia", icon: "club", status: "soon" },
     ],
     bus: "Free resort shuttle, 08:00 to 20:00 (last winter’s hours)",
     busStatus: "partial",
@@ -398,8 +367,8 @@ export const week: WeekDay[] = [
     events: [
       {
         time: "Evening",
-        title: "Suggested bar",
-        description: "Not an organised event.",
+        title: "Bar night",
+        description: "Venue to be announced.",
         icon: "lastnight",
         status: "soon",
       },
@@ -427,14 +396,15 @@ export const dayIcon = (day: WeekDay, index: number): EventIcon =>
 // How each dress-up theme looks, keyed by the `theme` name in `week`.
 // `band` fills the top of the day card (and the Daily plan pill); the rest of
 // the card gets a light wash of it. `text` is "light" or "dark", whichever
-// reads on the band. `icon` is drawn in theme-tag.tsx: "wig", "goggles" or
-// "mask". A theme with no entry here (Western, until it gets one) shows in
-// mustard with the mask.
-export type ThemeIconName = "wig" | "goggles" | "mask";
+// reads on the band. `icon` is drawn in theme-tag.tsx: "wig", "goggles",
+// "hat" or "mask". A theme with no entry here shows in mustard with the mask.
+export type ThemeIconName = "wig" | "goggles" | "hat" | "mask";
 export type ThemeLook = { band: string; text: "light" | "dark"; icon: ThemeIconName };
 export const themeLooks: Record<string, ThemeLook> = {
-  // Bright violet, the party colour; leaves orange and tan for Western.
-  Wigs: { band: "#7B2FF7", text: "light", icon: "wig" },
+  // Bright violet, the party colour.
+  "Wigs & Shades": { band: "#7B2FF7", text: "light", icon: "wig" },
+  // Saddle-leather tan, the Western one, with a cowboy hat.
+  Americana: { band: "#B5652B", text: "light", icon: "hat" },
   // Pink from the committee's retro palette.
   Retro: { band: "#F76FC8", text: "dark", icon: "goggles" },
 };
@@ -481,7 +451,7 @@ export const packing: Array<{ group: string; items: string[] }> = [
     items: [
       "Warm layers for walking between bars",
       "Proper boots with grip for icy streets",
-      "Theme outfits: a wig (Monday) and something retro (Thursday)",
+      "Theme outfits: a wig and shades (Monday), something Western (Wednesday) and something retro (Thursday)",
       "Swimwear, in case of a pool or spa",
       "Reusable water bottle",
       "Painkillers, plasters, and whatever you personally need",

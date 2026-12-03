@@ -392,11 +392,11 @@
     "id": "dress-code",
     "area": "Social",
     "question": "Is there a dress code for any event?",
-    "phrasings": ["what to wear to the party", "themed night", "costume"],
-    "answer": "",
+    "phrasings": ["what to wear to the party", "themed night", "costume", "theme"],
+    "answer": "Three theme days: Wigs & Shades on Monday (club night), Americana on Wednesday (think Western) and Retro on Thursday (La Folie Douce). The rest of the week, wear what you like.",
     "visibility": "everyone",
-    "status": "tbc",
-    "link": null,
+    "status": "confirmed",
+    "link": "/#schedule",
     "sort": 32
   },
   {

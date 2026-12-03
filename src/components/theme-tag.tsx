@@ -9,7 +9,7 @@ const svg = {
   focusable: false,
 } as const;
 
-// Our own drawings, on the same 24px grid as the lucide icons. Both follow
+// Our own drawings, on the same 24px grid as the lucide icons. They follow
 // currentColor, so they turn white or navy with the text on the band.
 const icons: Record<ThemeIconName, (className: string) => ReactNode> = {
   // A bob wig: full rounded crown, a side-swept fringe, and the angled cut
@@ -40,6 +40,19 @@ const icons: Record<ThemeIconName, (className: string) => ReactNode> = {
       />
       <path d="M2 9.3H1v3.4h1M22 9.3h1v3.4h-1" />
       <path d="M6 9.3c.8-.3 1.7-.4 2.5-.5" />
+    </svg>
+  ),
+  // A cowboy hat: pinched crown with a dent on top, brim curling up at both ends.
+  hat: (className) => (
+    <svg {...svg} className={className}>
+      <path
+        fill="currentColor"
+        d="M8.6 5.2c-1.4.3-2.1 2.1-2.4 4.4l-.5 4.1c2 .7 4.1 1 6.3 1s4.3-.3 6.3-1l-.5-4.1c-.3-2.3-1-4.1-2.4-4.4-1.1-.2-1.9.6-3.4.6s-2.3-.8-3.4-.6Z"
+      />
+      <path
+        fill="currentColor"
+        d="M1.3 12.4c.9-.4 1.7 0 2.4.7 2.2 2 5.1 3 8.3 3s6.1-1 8.3-3c.7-.7 1.5-1.1 2.4-.7-.4 2.3-1.8 4.3-4.1 5.4-1.9.9-4.1 1.4-6.6 1.4s-4.7-.5-6.6-1.4c-2.3-1.1-3.7-3.1-4.1-5.4Z"
+      />
     </svg>
   ),
   mask: (className) => <VenetianMask className={className} aria-hidden="true" />,
